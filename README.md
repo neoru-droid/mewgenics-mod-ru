@@ -58,11 +58,28 @@ Available under **Releases** as `Mewgenics_v1.0.CT` (EN) and `Mewgenics_RU_v1.0.
 | :---: | :---: |
 | ![Cheat Engine Table EN](docs/screenshots/ct_01_table_en.jpg) | ![Таблица Cheat Engine RU](docs/screenshots/ct_01_table_ru.jpg) |
 
+## Building from Source
+
+Requires `x86_64-w64-mingw32-gcc` (MinGW-w64), `curl`, and `unzip` (macOS, Linux, or MSYS2 on Windows). `build.sh` fetches the official SQLite `3.49.1` amalgamation (`sqlite-amalgamation-3490100.zip`), verifies its SHA-256, and compiles `build/version.dll`:
+
+```sh
+./build.sh en   # EN-only build (-DMEW_EN_ONLY=1, matches Nexus / EN zip)
+./build.sh ru   # bilingual RU | EN build
+```
+
+Technical notes:
+- Offline DLL with zero network, shell, or registry calls (PE imports: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `gdiplus.dll`, UCRT).
+- `src/version_proxy.c` forwards standard Windows `version.dll` exports from `%SystemRoot%\System32\version.dll`.
+- `src/mew_live.c` resolves the game's built-in console inside `Mewgenics.exe` and hooks the `GDI32.dll!SwapBuffers` IAT entry so queued commands execute on the main game thread.
+- `src/mew_save.c` reads and backs up local SQLite campaign saves under `%APPDATA%\Glaiel Games\Mewgenics\`.
+- `MEW_LAB_QA=1` in `src/mew_overlay.c` is an opt-in local test harness flag (disabled by default; untouched unless the environment variable is explicitly set).
+
 ## VirusTotal & SHA-256
 
 | File | Result | SHA-256 | Report |
 | :--- | :---: | :--- | :--- |
 | `Mewgenics-GeneticsLab-v1.0.zip` (EN) | 0 / 67 | `2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377` | [Open](https://www.virustotal.com/gui/file/2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377) |
+| `version.dll` (inside EN ZIP) | 0 / 69 | `ee4079e581dba6dddcc891238194818c014027d4436e2cc5c51df47fad913f7b` | [Open](https://www.virustotal.com/gui/file/ee4079e581dba6dddcc891238194818c014027d4436e2cc5c51df47fad913f7b) |
 | `Mewgenics-GeneticsLab-RU-v1.0.zip` (RU \| EN) | 0 / 50 | `8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f` | [Open](https://www.virustotal.com/gui/file/8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f) |
 | `Mewgenics_v1.0.CT` (EN, +44) | 0 / 54 | `56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902` | [Open](https://www.virustotal.com/gui/file/56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902) |
 | `Mewgenics_RU_v1.0.CT` (RU, +44) | 0 / 61 | `58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79` | [Open](https://www.virustotal.com/gui/file/58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79) |
