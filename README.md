@@ -1,0 +1,55 @@
+# Mewgenics - Dr. Beanies' Live Lab / Живая Лаборатория доктора Бини v1.0
+
+Hand-drawn in-game live laboratory overlay (`version.dll`, zero `.exe`) for **Mewgenics** (Steam build `25143593`). Available in two builds under **Releases**:
+- **English (`Mewgenics-GeneticsLab-v1.0.zip`)**: pure EN-only build (`-DMEW_EN_ONLY=1`), zero Cyrillic strings.
+- **Russian + English (`Mewgenics-GeneticsLab-RU-v1.0.zip`)**: bilingual `RU | EN` build with instant language toggle.
+
+![Dr. Beanies' Live Lab v1.0 for Mewgenics](docs/screenshots/mod_01_live_house_en.png)
+
+## Features (v1.0)
+
+- **Live House (instant, no restart)**: Secret Special Stray Vat (spawn `Isaac`, `Edmund`, `Mothman`, `Bigfoot`, `Nessie`, `Bunny`, `Dog`, `Pig`, `Slenderman`, `Tyler` outside your house), live `+500 Coins` and `+200 Food` straight into the House HUD, Random Loot Drop, Upgrade All Rooms, Max NPC Favor, Trigger House Boss Rush, Cycle Chapter Weather, and Unlock All Adventure Content.
+- **Battle Chaos (instant in combat)**: live `mutate` on the arena, `swagout` top gear, `takeover` enemies and bosses, `999` God Mode, Chaos WTF, All Enemies 1 HP, Kill All, Instant Win, and Clean Photo / No-HUD mode.
+- **3 Vat Breeding Lab & Graveyard Reanimator**: real Wright inbreeding % computed straight from your campaign `files.pedigree` tree (`0.0% CLEAN` green vat vs `INBREEDING RISK` red vat), 7-stat offspring forecast, move breeding pair to Attic, Elite 7+ pair boost, Cure All House illnesses, and Reanimator to return fallen or archived cats onto Floor 1.
+- **Safety & Steam Deck**: 3 offline SQLite save backup slots, automatic `Alt+0` rollback to pre-edit snapshot, and `80% / 100%` scale for Steam Deck (`1280x800`).
+
+## Screenshots
+
+| Live House (+500 Coins, Isaac Spawn) | Battle Chaos over Act I Alley |
+| :---: | :---: |
+| ![Live House overlay](docs/screenshots/mod_01_live_house_en.png) | ![Battle Chaos overlay](docs/screenshots/mod_02_battle_chaos_en.png) |
+
+| Live Mutate & Swag Out in Combat | 3 Vat Lab (25.0% Inbreeding Risk) |
+| :---: | :---: |
+| ![Live Mutate and Swag Out](docs/screenshots/mod_03_battle_mutated_en.png) | ![3 Vat Lab real pedigree](docs/screenshots/mod_04_3vat_risk_en.png) |
+
+| Steam Deck 80% Scale (0.0% Clean) | Русская версия (Живой дом) |
+| :---: | :---: |
+| ![Steam Deck 80% clean bloodline](docs/screenshots/mod_05_deck80_en.png) | ![Живой дом на русском](docs/screenshots/mod_01_live_house_ru.png) |
+
+## Install / Установка
+
+### Windows
+1. Close `Mewgenics`.
+2. Download `Mewgenics-GeneticsLab-v1.0.zip` (EN) or `Mewgenics-GeneticsLab-RU-v1.0.zip` (`RU | EN`) from [Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest).
+3. Copy `version.dll` next to `Mewgenics.exe`.
+4. Launch the game and press `F1` or `F2` (`ESC` closes, `Alt+0` rolls back save edits).
+
+### Steam Deck / Linux (Proton)
+1. Run `sh install-steamdeck.sh` from the unpacked archive.
+2. Add to Steam Launch Options:
+   ```text
+   WINEDLLOVERRIDES="version=n,b" %command%
+   ```
+
+### Uninstall / Удаление
+Delete `version.dll` from the Mewgenics game folder. Game files are never modified.
+
+## VirusTotal & SHA-256
+
+| File | Result | SHA-256 | Report |
+| :--- | :---: | :--- | :--- |
+| `Mewgenics-GeneticsLab-v1.0.zip` (EN) | 0 / 67 | `2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377` | [Open](https://www.virustotal.com/gui/file/2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377) |
+| `Mewgenics-GeneticsLab-RU-v1.0.zip` (RU \| EN) | 0 / 50 | `8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f` | [Open](https://www.virustotal.com/gui/file/8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f) |
+
+- Storefront / Витрина: [neoru-droid.github.io/games/mewgenics/](https://neoru-droid.github.io/games/mewgenics/) ([English](https://neoru-droid.github.io/en/games/mewgenics/))
