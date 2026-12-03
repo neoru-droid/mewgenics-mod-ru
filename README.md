@@ -45,11 +45,26 @@ Hand-drawn in-game live laboratory overlay (`version.dll`, zero `.exe`) for **Me
 ### Uninstall / Удаление
 Delete `version.dll` from the Mewgenics game folder. Game files are never modified.
 
+## Cheat Engine Table (+44)
+
+Available under **Releases** as `Mewgenics_v1.0.CT` (EN) and `Mewgenics_RU_v1.0.CT` (RU) for Cheat Engine 7.5+ (Steam build `25143593`, AOB-only, clean disable):
+- **Combat Cheats (5):** Unlimited HP / God Mode, One-Hit Kill, Unlimited Mana, Unlimited Moves, Unlimited Attacks & Actions.
+- **Active Cat Stats (7):** Live editable HP, Max HP, Shield, Mana, Max Mana, Move Points, Action Points.
+- **House & Progression (10):** Live Coins & Food pointers, +500 Coins, +200 Food, Random Loot, Upgrade All Rooms, Max NPC Favor, 4 House Bosses, 4 Chapter Weathers, Unlock All Content.
+- **Secret Special Strays (10):** 1-click spawn Isaac, Edmund, Mothman, Bigfoot, Nessie, Bunny, Dog, Pig, Slenderman, Tyler.
+- **Battle Chaos & Console (12):** Mutate Cat (6 parts), Top Gear, Takeover toggle, 999 Stats, Chaos, Enemies 1 HP, Kill All, Instant Win, No-HUD toggle, Zoom Out, Complete Adventure, Custom Command Runner.
+
+| Cheat Engine Table (EN, +44) | Таблица Cheat Engine (RU, +44) |
+| :---: | :---: |
+| ![Cheat Engine Table EN](docs/screenshots/ct_01_table_en.jpg) | ![Таблица Cheat Engine RU](docs/screenshots/ct_01_table_ru.jpg) |
+
 ## VirusTotal & SHA-256
 
 | File | Result | SHA-256 | Report |
 | :--- | :---: | :--- | :--- |
 | `Mewgenics-GeneticsLab-v1.0.zip` (EN) | 0 / 67 | `2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377` | [Open](https://www.virustotal.com/gui/file/2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377) |
 | `Mewgenics-GeneticsLab-RU-v1.0.zip` (RU \| EN) | 0 / 50 | `8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f` | [Open](https://www.virustotal.com/gui/file/8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f) |
+| `Mewgenics_v1.0.CT` (EN, +44) | 0 / 54 | `56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902` | [Open](https://www.virustotal.com/gui/file/56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902) |
+| `Mewgenics_RU_v1.0.CT` (RU, +44) | 0 / 61 | `58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79` | [Open](https://www.virustotal.com/gui/file/58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79) |
 
 - Storefront / Витрина: [neoru-droid.github.io/games/mewgenics/](https://neoru-droid.github.io/games/mewgenics/) ([English](https://neoru-droid.github.io/en/games/mewgenics/))
