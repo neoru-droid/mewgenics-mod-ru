@@ -1,5 +1,5 @@
 <!-- NEORU_EN_START -->
-[Русский ↓](#ru)
+[Русский ↓](#user-content-ru)
 
 # Mewgenics - Dr. Beanies' Live Lab v1.0
 
@@ -98,7 +98,7 @@ Author: **neoru-droid**
 
 ---
 
-<a id="ru"></a>
+<a id="user-content-ru"></a>
 
 # Mewgenics - Живая Лаборатория доктора Бини v1.0
 
