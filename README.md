@@ -1,11 +1,15 @@
 <!-- NEORU_EN_START -->
-[Русский ↓](#user-content-ru)
+[Русский ↓](#user-content-ru) · [English Showcase](https://neoru-droid.github.io/en/games/mewgenics/)
 
 # Mewgenics - Dr. Beanies' Live Lab v1.0
 
 Hand-drawn in-game genetics lab and sandbox overlay (`version.dll`) for **Mewgenics** (verified on Steam build `25143593`), plus Cheat Engine tables (`.CT`). All builds and updates are open to everyone; support on [Boosty](https://boosty.to/cd_tixo) is completely voluntary.
 
-Downloads in [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest):
+**[Video demo, screenshots & download on the Showcase](https://neoru-droid.github.io/en/games/mewgenics/)**
+
+Mirror: [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) · Optional support & patch alerts: [Boosty](https://boosty.to/cd_tixo/posts/8fb89d6d-0b76-487c-90c8-7f8bb467784e)
+
+Included packages:
 - **English (`Mewgenics-GeneticsLab-v1.0.zip`)**: English-only build (`-DMEW_EN_ONLY=1`), no Cyrillic strings.
 - **Bilingual (`Mewgenics-GeneticsLab-RU-v1.0.zip`)**: Russian and English build with instant language switch inside the overlay.
 - **Cheat Engine Tables (`Mewgenics_v1.0.CT`, `Mewgenics_RU_v1.0.CT`)**: AOB scripts for Cheat Engine `7.5+` with revert on disable.
@@ -65,8 +69,8 @@ Available under [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-r
 Requires `x86_64-w64-mingw32-gcc` (MinGW-w64), `curl`, and `unzip` (macOS, Linux, or MSYS2 on Windows). `build.sh` fetches the official SQLite `3.49.1` amalgamation (`sqlite-amalgamation-3490100.zip`), verifies its SHA-256, and compiles `build/version.dll`:
 
 ```sh
-./build.sh en   # English-only build (-DMEW_EN_ONLY=1)
-./build.sh ru   # Bilingual Russian and English build
+./build.sh en # English-only build (-DMEW_EN_ONLY=1)
+./build.sh ru # Bilingual Russian and English build
 ```
 
 Technical notes:
@@ -90,7 +94,6 @@ Technical notes:
 
 - [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest)
 - [Game page with demo video and screenshots](https://neoru-droid.github.io/en/games/mewgenics/)
-- [Telegram @neoru_droid (updates and patch fixes)](https://t.me/neoru_droid)
 - [Boosty (optional voluntary support)](https://boosty.to/cd_tixo)
 
 Author: **neoru-droid**
@@ -103,6 +106,10 @@ Author: **neoru-droid**
 # Mewgenics - Живая Лаборатория доктора Бини v1.0
 
 Сделал рисованную лабораторию генетики и песочницу (`version.dll`) для **Mewgenics** (проверено на сборке Steam `25143593`) вместе с таблицами Cheat Engine (`.CT`). Все сборки и обновления открыты сразу для всех, поддержка на [Boosty](https://boosty.to/cd_tixo) полностью добровольная.
+
+**[Видео-демо, скриншоты и файлы на витрине](https://neoru-droid.github.io/games/mewgenics/)**
+
+Зеркало: [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) · Обновления и поддержка: [Boosty](https://boosty.to/cd_tixo/posts/8fb89d6d-0b76-487c-90c8-7f8bb467784e) · [Telegram @neoru_droid](https://t.me/neoru_droid)
 
 В [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) лежат:
 - `Mewgenics-GeneticsLab-RU-v1.0.zip` - сборка с переключением русского и английского языка прямо в окне.
