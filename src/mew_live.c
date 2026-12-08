@@ -276,12 +276,39 @@ static void capture_console_log(void* dc) {
     LeaveCriticalSection(&g_cs);
 }
 
+static int is_readable_ptr(const void* ptr, size_t len) {
+    if (!ptr || (uintptr_t)ptr < 0x10000ULL) return 0;
+    MEMORY_BASIC_INFORMATION mbi;
+    if (VirtualQuery(ptr, &mbi, sizeof(mbi)) != sizeof(mbi)) return 0;
+    if (mbi.State != MEM_COMMIT) return 0;
+    DWORD p = mbi.Protect & 0xFF;
+    if (p == PAGE_NOACCESS || p == PAGE_EXECUTE || (mbi.Protect & PAGE_GUARD)) return 0;
+    uintptr_t end = (uintptr_t)mbi.BaseAddress + mbi.RegionSize;
+    return ((uintptr_t)ptr + len <= end) ? 1 : 0;
+}
+
+static int is_writable_ptr(const void* ptr, size_t len) {
+    if (!ptr || (uintptr_t)ptr < 0x10000ULL) return 0;
+    MEMORY_BASIC_INFORMATION mbi;
+    if (VirtualQuery(ptr, &mbi, sizeof(mbi)) != sizeof(mbi)) return 0;
+    if (mbi.State != MEM_COMMIT) return 0;
+    DWORD p = mbi.Protect & 0xFF;
+    if (p != PAGE_READWRITE && p != PAGE_EXECUTE_READWRITE && p != PAGE_WRITECOPY && p != PAGE_EXECUTE_WRITECOPY) return 0;
+    if (mbi.Protect & PAGE_GUARD) return 0;
+    uintptr_t end = (uintptr_t)mbi.BaseAddress + mbi.RegionSize;
+    return ((uintptr_t)ptr + len <= end) ? 1 : 0;
+}
+
 static void sync_house_resources_main_thread(void* dir) {
     if (!dir || !g_house_state_off || !g_house_gold_off || !g_house_food_off) return;
-    uint8_t* hs = *(uint8_t**)((uint8_t*)dir + g_house_state_off);
+    const uint8_t* hs_slot = (const uint8_t*)dir + g_house_state_off;
+    if (!is_readable_ptr(hs_slot, sizeof(uint8_t*))) return;
+    uint8_t* hs = NULL;
+    memcpy(&hs, hs_slot, sizeof(hs));
     if (!hs) return;
     int32_t* p_food = (int32_t*)(hs + g_house_food_off);
     int32_t* p_gold = (int32_t*)(hs + g_house_gold_off);
+    if (!is_writable_ptr(p_food, sizeof(int32_t)) || !is_writable_ptr(p_gold, sizeof(int32_t))) return;
 
     LONG dg = InterlockedExchange(&g_pending_gold, 0);
     if (dg != 0) {

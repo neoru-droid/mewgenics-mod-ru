@@ -6,6 +6,22 @@
 #include "mew_save.h"
 #include "mew_live.h"
 #include "mew_overlay.h"
+#include "neoru_fullscreen_guard.h"
+
+#define MEW_MOD_VER_W     L"1.0.1"
+#define MEW_SITE_URL_RU_W L"https://neoru-droid.github.io/games/mewgenics/?utm_source=overlay&utm_campaign=mewgenics"
+#define MEW_SITE_URL_EN_W L"https://neoru-droid.github.io/en/games/mewgenics/?utm_source=overlay&utm_campaign=mewgenics"
+#define MEW_BOOSTY_URL_W  L"https://boosty.to/cd_tixo?utm_source=overlay&utm_campaign=mewgenics"
+
+typedef HINSTANCE (WINAPI *FnShellExecuteW)(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT);
+
+static void open_url_lazy(const wchar_t* url) {
+    /* Load shell32 lazily on click to avoid circular version.dll -> shell32.dll -> version.dll loader lock. */
+    HMODULE sh = LoadLibraryW(L"shell32.dll");
+    if (!sh) return;
+    FnShellExecuteW fn = (FnShellExecuteW)(void*)GetProcAddress(sh, "ShellExecuteW");
+    if (fn) fn(NULL, L"open", url, NULL, NULL, SW_SHOWNORMAL);
+}
 
 /* Minimal Flat GDI+ C API bindings (native Windows gdiplus.dll, zero C++ runtime bloat) */
 typedef int GpStatus;
@@ -74,7 +90,7 @@ static ULONG_PTR g_gdip_token = 0;
 static int g_open = 0;
 static int g_lang_en = MEW_EN_ONLY ? 1 : 0;
 static int g_scale_pct = 100;
-static int g_tab = 0; /* 0 = Live House, 1 = Battle Chaos, 2 = 3 Vats & Reanimator */
+static int g_tab = 0; /* 0 = Live House, 1 = Battle Chaos, 2 = 3 Vats & Reanimator, 3 = About */
 static int g_qa_mode = 0;
 static int g_hover_btn = -1;
 static int g_dragging = 0;
@@ -91,6 +107,7 @@ static int g_mut_idx = 0;
 static int g_last_paint_gold = -1;
 static int g_last_paint_food = -1;
 static wchar_t g_status[200] = L"";
+static NeoruFullscreenGuard g_fs_guard;
 static UiBtn g_btns[MAX_BTNS];
 static int g_btn_count = 0;
 
@@ -596,7 +613,10 @@ static void paint_ui(HDC hdc, int cw, int ch) {
             queue_stamp(tabX + i * (tabW + S(10)), tabY, tabW, tabH, (g_tab == i) ? 5 : 6, 0, 0, tabNames[i], L"", 100 + i, i);
         }
 #if !MEW_EN_ONLY
-        queue_stamp(cw - pad - S(116), tabY, S(68), tabH, 6, 0, 0, g_lang_en ? L"EN|RU" : L"RU|EN", L"", 110, 0);
+        queue_stamp(cw - pad - S(158), tabY, S(36), tabH, (g_tab == 3) ? 5 : 6, 0, 0, L"?", L"", 103, 3);
+        queue_stamp(cw - pad - S(114), tabY, S(68), tabH, 6, 0, 0, g_lang_en ? L"EN|RU" : L"RU|EN", L"", 110, 0);
+#else
+        queue_stamp(cw - pad - S(84), tabY, S(36), tabH, (g_tab == 3) ? 5 : 6, 0, 0, L"?", L"", 103, 3);
 #endif
         queue_stamp(cw - pad - S(38), tabY, S(38), tabH, 7, 0, 0, L"X", L"", 111, 0);
 
@@ -694,7 +714,7 @@ static void paint_ui(HDC hdc, int cw, int ch) {
             queue_stamp(pad + (cw5 + gap) * 4, row2Y, cw5, row2H, 0, 0, 1, T(L"ФОТО / HUD", L"PHOTO / HUD"), T(L"Скрыть интерфейс", L"Toggle clean HUD"), 308, 0);
         }
         /* ==================== TAB 2: 3 GLOWING VATS + REAL PEDIGREE + REANIMATOR ==================== */
-        else {
+        else if (g_tab == 2) {
             int gap = S(16);
             int vw = (bodyW - gap * 2) / 3;
             int vh = bodyH - S(72);
@@ -759,6 +779,30 @@ static void paint_ui(HDC hdc, int cw, int ch) {
             wchar_t cureLbl[48];
             _snwprintf(cureLbl, 48, T(L"Вылечить дом (%d)", L"Cure House (%d)"), g_sd.sick_house_count);
             queue_stamp(pad + bodyW - S(204), barY + S(10), S(192), S(34), 1, 0, 0, cureLbl, L"", 406, 0);
+        }
+        /* ==================== TAB 3: ABOUT / UPDATES / BOOSTY ==================== */
+        else {
+            gp_fill_round(g, (float)(pad + 4), (float)(bodyY + 5), (float)bodyW, (float)bodyH, (float)S(18), ARGB_MAKE(68, 28, 25, 23));
+            gp_fill_round(g, (float)pad, (float)bodyY, (float)bodyW, (float)bodyH, (float)S(18), C_CARD);
+            gp_stroke_round(g, (float)pad, (float)bodyY, (float)bodyW, (float)bodyH, (float)S(18), C_INK, 3.0f);
+            gp_draw_beanies_glasses(g, (float)(pad + S(64)), (float)(bodyY + S(68)), (float)S(32));
+            gp_line(g, (float)(pad + S(28)), (float)(bodyY + S(124)), (float)(pad + bodyW - S(28)), (float)(bodyY + S(124)),
+                    ARGB_MAKE(145, 78, 69, 60), 2.0f, 1);
+
+            int btnGap = S(24);
+            int btnW = (bodyW - S(64) - btnGap) / 2;
+            int btnH = S(104);
+            int btnY = bodyY + bodyH - btnH - S(42);
+            queue_stamp(pad + S(32), btnY, btnW, btnH, 1, 4, 1,
+                        T(L"Сайт · Обновления", L"Game Page · Updates"),
+                        T(L"neoru-droid.github.io/games/mewgenics/", L"neoru-droid.github.io/en/games/mewgenics/"),
+                        500, 0);
+            set_last_badge(T(L"ОТКРЫТЬ", L"OPEN PAGE"));
+            queue_stamp(pad + S(32) + btnW + btnGap, btnY, btnW, btnH, 2, 5, 1,
+                        T(L"Boosty · Подписаться", L"Boosty · Follow"),
+                        T(L"Новые игры, патчи и добровольная поддержка", L"New releases, patch alerts & voluntary support"),
+                        501, 0);
+            set_last_badge(L"BOOSTY");
         }
 
         /* Footer safety buttons */
@@ -860,7 +904,7 @@ static void paint_ui(HDC hdc, int cw, int ch) {
                      T(L"Все боевые печати срабатывают МГНОВЕННО в открытом бою (без Alt+F4). Откат Alt+0 хранит твой сейв.",
                        L"All combat stamps trigger INSTANTLY during live battle (no Alt+F4). Alt+0 keeps your save safe."),
                      cInkSoft, fBody, DT_CENTER | DT_VCENTER);
-    } else {
+    } else if (g_tab == 2) {
         int gap = S(16);
         int vw = (bodyW - gap * 2) / 3;
         int vh = bodyH - S(72);
@@ -925,6 +969,23 @@ static void paint_ui(HDC hdc, int cw, int ch) {
                        g_dead_pick + 1, n_deads, dc->base_stats[0], dc->base_stats[1], dc->base_stats[2]);
             draw_text_dc(mem, pad + S(50), barY + S(28), S(236), S(18), deadSub, cInkSoft, fSmall, DT_CENTER | DT_VCENTER);
         }
+    } else {
+        draw_text_dc(mem, pad + S(114), bodyY + S(36), bodyW - S(144), S(30),
+                     T(L"Живая Лаборатория доктора Бини v" MEW_MOD_VER_W L" · neoru-droid",
+                       L"Dr. Beanies' Live Lab v" MEW_MOD_VER_W L" · neoru-droid"),
+                     cInk, fTitle, DT_LEFT | DT_VCENTER);
+        draw_text_dc(mem, pad + S(114), bodyY + S(70), bodyW - S(144), S(24),
+                     T(L"Steam build 25143593 · F1/F2 открыть · ESC закрыть · Alt+0 откатить правки сейва",
+                       L"Steam build 25143593 · F1/F2 toggle · ESC close · Alt+0 roll back save edits"),
+                     cInkSoft, fHead, DT_LEFT | DT_VCENTER);
+        draw_text_dc(mem, pad + S(32), bodyY + S(146), bodyW - S(64), S(26),
+                     T(L"Все обновления, видео-демо и фиксы под новые патчи Mewgenics выходят открыто на странице игры.",
+                       L"All updates, video demos, and patch fixes for Mewgenics are published openly on the game page."),
+                     cInk, fCard, DT_LEFT | DT_VCENTER);
+        draw_text_dc(mem, pad + S(32), bodyY + S(182), bodyW - S(64), S(24),
+                     T(L"Подпишись на Boosty, чтобы не пропускать фиксы, новые игры и предлагать свои идеи.",
+                       L"Follow on Boosty to get notified about patch fixes, new games, and suggest new titles."),
+                     cInkSoft, fHead, DT_LEFT | DT_VCENTER);
     }
 
     /* Render all queued button texts */
@@ -1019,6 +1080,10 @@ static void show_overlay(void) {
     mew_save_reload(&g_sd);
     HWND game = find_game_hwnd();
     if (game) {
+        NeoruFsSwitchResult fsRes = NeoruFsEnsureBorderlessWin32(&g_fs_guard, game, NULL, NULL);
+        if (fsRes == NEORU_FS_SWITCHED_WIN32 || fsRes == NEORU_FS_SWITCHED_DXGI) {
+            set_status(NeoruFsStatusText(0), NeoruFsStatusText(1));
+        }
         SetWindowPos(game, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         SetWindowLongPtrW(g_hwnd, GWLP_HWNDPARENT, (LONG_PTR)game);
     }
@@ -1051,11 +1116,19 @@ static void fire_live(const char* cmd, const wchar_t* ru, const wchar_t* en) {
 #endif
 
 static void handle_btn(int id, int arg) {
-    if (id >= 100 && id <= 102) g_tab = arg;
+    if (id >= 100 && id <= 103) g_tab = arg;
 #if !MEW_EN_ONLY
     else if (id == 110) { g_lang_en = !g_lang_en; g_status[0] = 0; }
 #endif
     else if (id == 111) { hide_overlay(); }
+    else if (id == 500) {
+        open_url_lazy(g_lang_en ? MEW_SITE_URL_EN_W : MEW_SITE_URL_RU_W);
+        set_status(L"Открыта страница игры в браузере.", L"Opened game page in browser.");
+    }
+    else if (id == 501) {
+        open_url_lazy(MEW_BOOSTY_URL_W);
+        set_status(L"Открыт Boosty в браузере.", L"Opened Boosty in browser.");
+    }
     /* Tab 0: Live House commands (instant in open game!) */
     else if (id == 209) {
         g_stray_idx = ((g_stray_idx + arg) % 10 + 10) % 10;
@@ -1190,7 +1263,7 @@ static void write_qa_state(void) {
     int lg = -1, lf = -1;
     mew_live_get_house_resources(&lg, &lf);
     fprintf(f,
-            "version=1.0\nopen=%d\ntab=%d\nlang=%s\nscale=%d\nloaded=%d\nday=%d\n"
+            "version=1.0.1\nopen=%d\ntab=%d\nlang=%s\nscale=%d\nloaded=%d\nday=%d\n"
             "cats=%d\nhouse_cats=%d\nsick_house=%d\nped_nodes=%d\ninbred_pairs=%d\npair_f10=%d\n"
             "live_ready=%d\nlive_exec=%d\nlive_diag=%s\nlive_gold=%d\nlive_food=%d\nlive_log=%s\n"
             "gold=%d\nfood=%d\nscreen=%dx%d\n",
@@ -1312,6 +1385,11 @@ static LRESULT CALLBACK overlay_wndproc(HWND hwnd, UINT msg, WPARAM wp, LPARAM l
         if (alt0 && !alt0_prev) { handle_btn(601, 0); }
         alt0_prev = alt0;
 
+        if (g_open && NeoruFsConsumeResyncTick(&g_fs_guard)) {
+            resize_overlay();
+            BringWindowToTop(g_hwnd);
+        }
+
         if (g_open && ((++tick_n) & 3) == 0) {
             SetWindowPos(g_hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
             int cg = -1, cf = -1;
@@ -1332,6 +1410,7 @@ static DWORD WINAPI overlay_thread(LPVOID unused) {
     Sleep(1800);
     GdiplusStartupInput gi = { 1, NULL, FALSE, FALSE };
     GdiplusStartup(&g_gdip_token, &gi, NULL);
+    NeoruFsGuardInit(&g_fs_guard);
 
     mew_live_init();
 

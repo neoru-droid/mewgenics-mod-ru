@@ -1,7 +1,7 @@
 <!-- NEORU_EN_START -->
 [Русский ↓](#user-content-ru) · [English Showcase](https://neoru-droid.github.io/en/games/mewgenics/)
 
-# Mewgenics - Dr. Beanies' Live Lab v1.0
+# Mewgenics - Dr. Beanies' Live Lab v1.0.1
 
 Hand-drawn in-game genetics lab and sandbox overlay (`version.dll`) for **Mewgenics** (verified on Steam build `25143593`), plus Cheat Engine tables (`.CT`). All builds and updates are open to everyone; support on [Boosty](https://boosty.to/cd_tixo) is completely voluntary.
 
@@ -10,11 +10,11 @@ Hand-drawn in-game genetics lab and sandbox overlay (`version.dll`) for **Mewgen
 Mirror: [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) · Optional support & patch alerts: [Boosty](https://boosty.to/cd_tixo/posts/8fb89d6d-0b76-487c-90c8-7f8bb467784e)
 
 Included packages:
-- **English (`Mewgenics-GeneticsLab-v1.0.zip`)**: English-only build (`-DMEW_EN_ONLY=1`), no Cyrillic strings.
-- **Bilingual (`Mewgenics-GeneticsLab-RU-v1.0.zip`)**: Russian and English build with instant language switch inside the overlay.
-- **Cheat Engine Tables (`Mewgenics_v1.0.CT`, `Mewgenics_RU_v1.0.CT`)**: AOB scripts for Cheat Engine `7.5+` with revert on disable.
+- **English (`Mewgenics-GeneticsLab-v1.0.1.zip`)**: English-only build (`-DMEW_EN_ONLY=1`), no Cyrillic strings.
+- **Bilingual (`Mewgenics-GeneticsLab-RU-v1.0.1.zip`)**: Russian and English build with instant language switch inside the overlay.
+- **Cheat Engine Tables (`Mewgenics_v1.0.CT`, `Mewgenics_RU_v1.0.1.CT`)**: AOB scripts for Cheat Engine `7.5+` with revert on disable.
 
-![Dr. Beanies' Live Lab v1.0 - Live House overlay](docs/screenshots/mod_01_live_house_en.png)
+![Dr. Beanies' Live Lab v1.0.1 - Live House overlay](docs/screenshots/mod_01_live_house_en.png)
 
 ## Features
 
@@ -41,7 +41,7 @@ Included packages:
 
 ### Windows
 1. Close `Mewgenics`.
-2. Download `Mewgenics-GeneticsLab-v1.0.zip` (English) or `Mewgenics-GeneticsLab-RU-v1.0.zip` (Russian and English) from [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest).
+2. Download `Mewgenics-GeneticsLab-v1.0.1.zip` (English) or `Mewgenics-GeneticsLab-RU-v1.0.1.zip` (Russian and English) from [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest).
 3. Copy `version.dll` next to `Mewgenics.exe`.
 4. Launch the game and press `F1` or `F2` (`ESC` closes the overlay, `Alt+0` rolls back save edits).
 
@@ -57,7 +57,7 @@ Delete `version.dll` from the Mewgenics game folder. Original game files remain 
 
 ## Cheat Engine Table
 
-Available under [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) as `Mewgenics_v1.0.CT` (English) and `Mewgenics_RU_v1.0.CT` (Russian) for Cheat Engine `7.5+` (Steam build `25143593`, AOB scripts with revert on disable):
+Available under [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) as `Mewgenics_v1.0.CT` (English) and `Mewgenics_RU_v1.0.1.CT` (Russian) for Cheat Engine `7.5+` (Steam build `25143593`, AOB scripts with revert on disable):
 - **Combat**: god mode, one-hit kill, unlimited mana, moves, attacks, and actions.
 - **Active Cat Stats**: live editable HP, max HP, shield, mana, max mana, move points, and action points.
 - **House & Progression**: live Coins and Food pointers, `+500 Coins`, `+200 Food`, random loot, upgrade all rooms, max NPC favor, house bosses, chapter weather, and unlock adventure content.
@@ -74,7 +74,7 @@ Requires `x86_64-w64-mingw32-gcc` (MinGW-w64), `curl`, and `unzip` (macOS, Linux
 ```
 
 Technical notes:
-- Offline DLL with no network, shell, or registry calls (PE imports: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `gdiplus.dll`, UCRT).
+- Offline DLL with no background network or registry calls (static PE imports: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `gdiplus.dll`, UCRT; clicking a button in the `?` About tab lazily loads `shell32.dll` to open the project page in your default browser).
 - `src/version_proxy.c` forwards standard Windows `version.dll` exports from `%SystemRoot%\System32\version.dll`.
 - `src/mew_live.c` resolves the game's built-in console inside `Mewgenics.exe` and hooks the `GDI32.dll!SwapBuffers` IAT entry so queued commands execute on the main game thread.
 - `src/mew_save.c` reads and backs up local SQLite campaign saves under `%APPDATA%\Glaiel Games\Mewgenics\`.
@@ -84,11 +84,12 @@ Technical notes:
 
 | File | Result | SHA-256 | Report |
 | :--- | :---: | :--- | :--- |
-| `Mewgenics-GeneticsLab-v1.0.zip` (English) | 0 / 67 | `2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377` | [Open](https://www.virustotal.com/gui/file/2e5970e052abc0130fe28bea879b5c341728a6a7b394af93f2b8b491a0771377) |
-| `version.dll` (inside English ZIP) | 0 / 69 | `ee4079e581dba6dddcc891238194818c014027d4436e2cc5c51df47fad913f7b` | [Open](https://www.virustotal.com/gui/file/ee4079e581dba6dddcc891238194818c014027d4436e2cc5c51df47fad913f7b) |
-| `Mewgenics-GeneticsLab-RU-v1.0.zip` (Bilingual) | 0 / 50 | `8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f` | [Open](https://www.virustotal.com/gui/file/8971610a1879d0688e875d828955b89d2d82ebaa17a817e3b8c4c73f1fb8ef6f) |
+| `Mewgenics-GeneticsLab-v1.0.1.zip` (English) | 0 / 67 | `9c3032e75fb50f7101c82c82514a23a1f126258d750d8f4b4a45ee92ef431b85` | [Open](https://www.virustotal.com/gui/file/9c3032e75fb50f7101c82c82514a23a1f126258d750d8f4b4a45ee92ef431b85) |
+| `version.dll` (inside English ZIP) | 0 / 68 | `4e7f24e1a79cbc8403ea56294b47675862a5913f1c611091425863e70ee1efeb` | [Open](https://www.virustotal.com/gui/file/4e7f24e1a79cbc8403ea56294b47675862a5913f1c611091425863e70ee1efeb) |
+| `Mewgenics-GeneticsLab-RU-v1.0.1.zip` (Bilingual) | 0 / 67 | `2a49f5a997f9601e2ab0756fd1bce5daec08cc139f4593e7968bcc9f84acf574` | [Open](https://www.virustotal.com/gui/file/2a49f5a997f9601e2ab0756fd1bce5daec08cc139f4593e7968bcc9f84acf574) |
+| `version.dll` (inside Bilingual ZIP) | 0 / 67 | `360345e6b226c5fcf127072563ddf572cdda88fdf10cc5d9161e863e6ebf969a` | [Open](https://www.virustotal.com/gui/file/360345e6b226c5fcf127072563ddf572cdda88fdf10cc5d9161e863e6ebf969a) |
 | `Mewgenics_v1.0.CT` (English) | 0 / 54 | `56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902` | [Open](https://www.virustotal.com/gui/file/56b10cfe9b469df7a942b3169a176998aa0ca7ac65d252ca1e7a86b73c230902) |
-| `Mewgenics_RU_v1.0.CT` (Russian) | 0 / 61 | `58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79` | [Open](https://www.virustotal.com/gui/file/58e38f17a968ae6c86477c092749e831a3410506ae6eeb18ade25396edf1ff79) |
+| `Mewgenics_RU_v1.0.1.CT` (Russian) | 0 / 61 | `1942224332a1b004310f570faca7fa44772afe2e639691378f150c856b12d27b` | [Open](https://www.virustotal.com/gui/file/1942224332a1b004310f570faca7fa44772afe2e639691378f150c856b12d27b) |
 
 ## Links
 
@@ -103,7 +104,7 @@ Author: **neoru-droid**
 
 <a id="user-content-ru"></a>
 
-# Mewgenics - Живая Лаборатория доктора Бини v1.0
+# Mewgenics - Живая Лаборатория доктора Бини v1.0.1
 
 Сделал рисованную лабораторию генетики и песочницу (`version.dll`) для **Mewgenics** (проверено на сборке Steam `25143593`) вместе с таблицами Cheat Engine (`.CT`). Все сборки и обновления открыты сразу для всех, поддержка на [Boosty](https://boosty.to/cd_tixo) полностью добровольная.
 
@@ -112,11 +113,11 @@ Author: **neoru-droid**
 Зеркало: [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) · Обновления и поддержка: [Boosty](https://boosty.to/cd_tixo/posts/8fb89d6d-0b76-487c-90c8-7f8bb467784e) · [Telegram @neoru_droid](https://t.me/neoru_droid)
 
 В [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest) лежат:
-- `Mewgenics-GeneticsLab-RU-v1.0.zip` - сборка с переключением русского и английского языка прямо в окне.
-- `Mewgenics-GeneticsLab-v1.0.zip` - английская сборка.
-- `Mewgenics_RU_v1.0.CT` и `Mewgenics_v1.0.CT` - таблицы Cheat Engine для версии `7.5+`.
+- `Mewgenics-GeneticsLab-RU-v1.0.1.zip` - сборка с переключением русского и английского языка прямо в окне.
+- `Mewgenics-GeneticsLab-v1.0.1.zip` - английская сборка.
+- `Mewgenics_RU_v1.0.1.CT` и `Mewgenics_v1.0.CT` - таблицы Cheat Engine для версии `7.5+`.
 
-![Живая Лаборатория доктора Бини v1.0 - вкладка Живой дом](docs/screenshots/mod_01_live_house_ru.png)
+![Живая Лаборатория доктора Бини v1.0.1 - вкладка Живой дом](docs/screenshots/mod_01_live_house_ru.png)
 
 ## Что умеет лаборатория
 
@@ -124,7 +125,7 @@ Author: **neoru-droid**
 - **Боевой хаос:** мутации прямо на арене, выдача топового снаряжения, перехват управления врагами и боссами, статы `999` и бессмертие, режим хаоса, враги с `1 HP`, добивание всех на карте, мгновенная победа и фоторежим без HUD.
 - **Лаборатория скрещивания и Реаниматор:** честный расчёт процента инбридинга по Райту из дерева родословной `files.pedigree` (зелёная колба без риска против красной при риске инбридинга), прогноз 7 статов потомства, перенос пары на чердак, усиление элитной пары, лечение болезней по всему дому и возврат погибших или архивных котов на первый этаж.
 - **Резервные копии и Steam Deck:** 3 слота локальных копий сохранения SQLite, откат правок сейва по `Alt+0` и масштаб `80% / 100%` под экран Steam Deck (`1280x800`).
-- **Таблица Cheat Engine (`Mewgenics_RU_v1.0.CT`):** бессмертие, убийство с удара, бесконечная мана, ходы и действия, живые статы активного кота, указатели монет и еды, управление домом, секретные бродяги и запуск консольных команд прямо из Cheat Engine `7.5+`.
+- **Таблица Cheat Engine (`Mewgenics_RU_v1.0.1.CT`):** бессмертие, убийство с удара, бесконечная мана, ходы и действия, живые статы активного кота, указатели монет и еды, управление домом, секретные бродяги и запуск консольных команд прямо из Cheat Engine `7.5+`.
 
 ## Скриншоты
 
@@ -144,7 +145,7 @@ Author: **neoru-droid**
 
 ### Windows
 1. Закрой `Mewgenics`.
-2. Скачай `Mewgenics-GeneticsLab-RU-v1.0.zip` из [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest).
+2. Скачай `Mewgenics-GeneticsLab-RU-v1.0.1.zip` из [GitHub Releases](https://github.com/neoru-droid/mewgenics-mod-ru/releases/latest).
 3. Скопируй `version.dll` рядом с `Mewgenics.exe`.
 4. Запусти игру и нажми `F1` или `F2` (`ESC` закрывает окно, `Alt+0` откатывает правки сейва).
 
